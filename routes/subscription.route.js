@@ -1,26 +1,18 @@
 import { Router } from "express";
 import authorize from "../middlewares/auth.middleware.js";
-import { createSubscription, getUserSubscriptions } from "../controllers/subscription.controller.js";
+import { createSubscription, deleteSubscription, getAllSubscriptions, getSubscriptionDetail, getUserSubscriptions, updateSubscription } from "../controllers/subscription.controller.js";
 
 const subscriptionRouter = Router()
 
-subscriptionRouter.get('/', (req, res) => {
-    res.json({ message: "all subscription" })
-})
+subscriptionRouter.get('/', authorize, getAllSubscriptions)
 
-subscriptionRouter.get('/:id', (req, res) => {
-    res.json({ message: "view subscription" })
-})
+subscriptionRouter.get('/:id', authorize, getSubscriptionDetail)
 
 subscriptionRouter.post('/', authorize, createSubscription)
 
-subscriptionRouter.put('/:id', (req, res) => {
-    res.json({ message: "udpate subscription" })
-})
+subscriptionRouter.put('/:id', authorize, updateSubscription)
 
-subscriptionRouter.delete('/:id', (req, res) => {
-    res.json({ message: "delete subscription" })
-})
+subscriptionRouter.delete('/:id', authorize, deleteSubscription)
 
 subscriptionRouter.get('/user/:id', authorize, getUserSubscriptions)
 

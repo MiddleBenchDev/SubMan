@@ -49,7 +49,7 @@ const subscriptionSchema = new mongoose.Schema({
         type: Date,
         validate: {
             validator: function (value) {
-                return value > this.startDate
+                return new Date(value) > this.startDate
             },
             message: "renewal date must be greater than start date"
         }
@@ -70,7 +70,7 @@ subscriptionSchema.pre('save', function (next) {
     }
 
     if(this.renewalDate < new Date()) {
-        this.status = "Expired"
+        this.status = "expired"
     }
 
     next()
